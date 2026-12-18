@@ -14,7 +14,13 @@ window.SITE_CONFIG = {
   // Numer WhatsApp w formacie międzynarodowym, same cyfry, bez + i spacji (np. 48600123456)
   whatsapp: "48789598758",
 
-  // Adres, pod który formularze wysyłają zgłoszenia.
+  // Link do rezerwacji lekcji 0 w Kalendarzu Google (strona rezerwacji terminów), np.
+  //   https://calendar.app.google/XXXXXXXX
+  // Przycisk „Wybieram termin lekcji 0” prowadzi tutaj. Puste = przycisk otwiera WhatsApp.
+  linkKalendarza: "",
+
+  // Adres, pod który formularze wysyłają zgłoszenia (formularze na stronie głównej są chwilowo wyłączone,
+  // działa tylko formularz opinii opinia.html).
   // Arkusz Google (zalecane): wklej adres aplikacji internetowej z Apps Script (instrukcja: crm/README.md),
   //   wygląda tak: https://script.google.com/macros/s/XXXXXXXX/exec
   // Formspree: https://formspree.io/f/XXXXXXXX
@@ -24,7 +30,7 @@ window.SITE_CONFIG = {
   // Ceny i wersja regulaminu (data w regulaminie musi się zgadzać)
   priceMonthly: "179",   // kurs offline, zł miesięcznie
   priceLesson: "80",     // lekcja 1:1 online, zł za 60 minut
-  termsVersion: "27.11.2026",
+  termsVersion: "18.12.2026",
 
   // ZRZUTY EKRANU Z OPINIAMI (pokaz slajdów) - wgraj obrazki do folderu assets/img/opinie/
   // i wpisz tu ich nazwy w cudzysłowie, oddzielone przecinkami, np.:

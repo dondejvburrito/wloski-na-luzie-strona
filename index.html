@@ -380,18 +380,28 @@
       <p class="lead">Darmowa lekcja 0 to 30 minut online. Poznajemy się, mówisz pierwsze zdania po włosku i razem wybieramy, co będzie dla Ciebie najlepsze.</p>
     </div>
     <ol class="start-steps reveal">
-      <li><b>1</b><span>Zostawiasz kontakt (1 minuta)</span></li>
-      <li><b>2</b><span>Odpisuję w ciągu dnia roboczego</span></li>
+      <li><b>1</b><span>Wybierasz termin w kalendarzu (1 minuta)</span></li>
+      <li><b>2</b><span>Dostajesz potwierdzenie i link do spotkania</span></li>
       <li><b>3</b><span>Lekcja 0 i decydujesz, czy chcesz zacząć</span></li>
     </ol>
 
+    <!-- Zapis przez Kalendarz Google. Adres kalendarza: linkKalendarza w assets/js/config.js -->
+    <div class="kalendarz-box reveal">
+      <h3>Wybierz termin lekcji 0</h3>
+      <p>Kliknij, wybierz wolny termin w kalendarzu i podaj imię oraz e-mail. Dostaniesz potwierdzenie i link do spotkania.</p>
+      <a class="btn btn-primary" data-kalendarz href="#zapisy">Wybieram termin lekcji 0</a>
+      <p class="kalendarz-zgody">Rezerwując termin, akceptujesz <a href="regulamin.html" target="_blank">Regulamin</a>. Zasady przetwarzania danych opisuje <a href="polityka-prywatnosci.html" target="_blank">Polityka prywatności</a>.</p>
+    </div>
+
+    <!-- FORMULARZE WYŁĄCZONE CHWILOWO (grudzień 2026). <template> ich nie pokazuje i skrypty ich nie widzą.
+         Żeby je przywrócić: usuń znaczniki <template> i </template> wokół bloku, a blok „kalendarz-box” wyżej usuń. -->
+    <template id="formularze-wylaczone">
     <div class="form-wrap reveal">
       <div class="tabs" role="tablist">
         <button class="tab" role="tab" id="tab-zapis" aria-controls="panel-zapis" aria-selected="true">Zapis na lekcję 0</button>
         <button class="tab" role="tab" id="tab-pytanie" aria-controls="panel-pytanie" aria-selected="false" tabindex="-1">Mam pytanie</button>
       </div>
 
-      <!-- Formularz zapisu -->
       <div class="panel" id="panel-zapis" role="tabpanel" aria-labelledby="tab-zapis">
         <form class="js-form" data-type="zapis" novalidate>
           <div class="row2">
@@ -435,7 +445,6 @@
         </form>
       </div>
 
-      <!-- Formularz pytań -->
       <div class="panel" id="panel-pytanie" role="tabpanel" aria-labelledby="tab-pytanie" hidden>
         <form class="js-form" data-type="pytanie" novalidate>
           <div class="field"><label class="lbl" for="p-imie">Imię</label><input id="p-imie" name="imie" type="text" autocomplete="given-name"></div>
@@ -455,6 +464,8 @@
         </form>
       </div>
     </div>
+
+    </template>
 
     <div class="wa-band reveal" style="margin-top:40px">
       <p class="lead" style="margin:0 auto">Wolisz od razu napisać?</p>
