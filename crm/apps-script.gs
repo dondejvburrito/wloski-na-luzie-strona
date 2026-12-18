@@ -42,10 +42,15 @@ function doPost(e) {
     if (p._gotcha) return out_({ ok: true }); // bot
     var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ARKUSZ);
     if (!sh) { setup(); sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(ARKUSZ); }
-    var clip = function (v, n) { return String(v || "").slice(0, n || 200); };
+    // Treść z formularza to zawsze tekst: wartość zaczynająca się od = + - @ (albo tabulatora) Arkusz
+    // potraktowałby jak formułę, np. =IMPORTXML(...) mogłaby wysłać dane z arkusza na zewnątrz.
+    var clip = function (v, n) {
+      var s = String(v || "").slice(0, n || 200);
+      return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    };
     sh.appendRow([
       new Date(), clip(p.typ, 40), "Nowy", clip(p.imie, 80), clip(p.nazwisko, 80), clip(p.email, 120),
-      "'" + clip(p.telefon, 40), clip(p.poziom, 80), clip(p.wiadomosc, 3000),
+      "'" + String(p.telefon || "").slice(0, 40), clip(p.poziom, 80), clip(p.wiadomosc, 3000),
       clip(p.zgoda_regulamin, 5), clip(p.zgoda_rodo, 5), clip(p.zgoda_kontakt, 5), clip(p.wersja_regulaminu, 20), "", ""
     ]);
     if (POWIADOMIENIA_EMAIL) {

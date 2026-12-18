@@ -19,6 +19,12 @@
     a.href = "https://wa.me/" + (C.whatsapp || "") + "?text=" + waText;
     a.target = "_blank"; a.rel = "noopener";
   });
+  // Przycisk rezerwacji lekcji 0: Kalendarz Google, a bez linku WhatsApp
+  var kal = (C.linkKalendarza || "").trim();
+  $$("[data-kalendarz]").forEach(function (a) {
+    a.href = kal || "https://wa.me/" + (C.whatsapp || "") + "?text=" + encodeURIComponent("Ciao! Chcę umówić darmową lekcję 0.");
+    a.target = "_blank"; a.rel = "noopener";
+  });
   $$("[data-cfg-mail]").forEach(function (a) { if (C.ownerEmail) a.href = "mailto:" + C.ownerEmail; });
   $$("[data-cfg-tel]").forEach(function (a) { if (C.ownerPhone) a.href = "tel:" + C.ownerPhone.replace(/[^0-9+]/g, ""); });
   var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
